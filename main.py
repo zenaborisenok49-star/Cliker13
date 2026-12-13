@@ -61,7 +61,7 @@ class Game:
         self.f_fps, self.f_ui = pygame.font.SysFont("Consolas", max(13, int(15*sc)), bold=True), pygame.font.SysFont("Arial", max(11, int(11.5*sc)), bold=True)
         self.f_big, self.f_st = pygame.font.SysFont("Arial", max(22, int(30*sc)), bold=True), pygame.font.SysFont("Arial", max(13, int(14.5*sc)), bold=True)
         ty, bh_top = int(12*sc), int(26*sc)
-        self.r_fps, self.r_snd = pygame.Rect(int(14*sc), ty, int(74*sc), bh_top), pygame.Rect(int(94*sc), ty, int(76*sc), bh_top)
+        self.r_fps, self.r_snd = pygame.Rect(int(14*sc), ty, int(86*sc), bh_top), pygame.Rect(int(106*sc), ty, int(76*sc), bh_top)
         self.r_exit, self.r_res = pygame.Rect(self.w - int(74*sc), ty, int(60*sc), bh_top), pygame.Rect(self.w - int(226*sc), ty, int(146*sc), bh_top)
         bs = int(205*sc); self.r_coin = pygame.Rect((self.w - bs)//2, int(128*sc), bs, bs); self.c_norm, self.c_sm = make_coin(bs, 1.0), make_coin(bs, 0.93)
         pw, ph = int(330*sc), int(104*sc); px, py = (self.w - pw)//2, self.h - ph - int(16*sc); self.r_pan = pygame.Rect(px, py, pw, ph)
@@ -121,7 +121,7 @@ class Game:
             if self.cps > 0 and now - la >= 1000: self.score += self.cps * self.lvl()[1]; la = now; self.dirty = True
             ip = now < self.press_t
             if ip != wp: wp = ip; self.dirty = True
-            fps = int(clk.get_fps())
+            rf = clk.get_fps(); fps = int(rf) if math.isfinite(rf) else 999
             if self.dirty: self.draw(fps); self.dirty = False; lf = now
             elif now - lf >= 100: self.draw_fps(fps); pygame.display.update(self.r_fps); lf = now
             clk.tick(0)
